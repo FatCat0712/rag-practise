@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: ai-research
+  devtools:
+    restart:
+      enabled: true
+server:
+  port: 5000
+
