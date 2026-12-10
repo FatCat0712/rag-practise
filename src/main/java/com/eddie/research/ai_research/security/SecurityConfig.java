@@ -18,6 +18,8 @@ import org.springframework.web.cors.CorsConfigurationSource;
 public class SecurityConfig {
     private static final int BCRYPT_STRENGTH = 12;
     private final CorsConfigurationSource corsConfigurationSource;
+    private final RestAuthEntryPoint restAuthEntryPoint;
+    private final RestAccessDeniedHandler restAccessDeniedHandler;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
