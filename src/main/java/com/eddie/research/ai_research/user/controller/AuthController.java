@@ -2,6 +2,7 @@ package com.eddie.research.ai_research.user.controller;
 
 import com.eddie.research.ai_research.common.ApiResponse;
 import com.eddie.research.ai_research.user.dto.AuthResponse;
+import com.eddie.research.ai_research.user.dto.LoginRequest;
 import com.eddie.research.ai_research.user.dto.RegisterRequest;
 import com.eddie.research.ai_research.user.service.AuthService;
 import jakarta.validation.Valid;
@@ -23,6 +24,16 @@ public class AuthController {
             @Valid @RequestBody RegisterRequest request
     ) throws Exception {
         AuthResponse authResponse = authService.register(request);
+        return ResponseEntity.ok(
+                ApiResponse.ok(authResponse)
+        );
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<AuthResponse>> login(
+            @Valid @RequestBody LoginRequest request
+    ) throws Exception {
+        AuthResponse authResponse = authService.login(request);
         return ResponseEntity.ok(
                 ApiResponse.ok(authResponse)
         );
